@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cálculos Laborales - El Salvador</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+        }
+
+        .container {
+            background: white;
+            border: 3px solid #000;
+            border-radius: 0;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+            padding: 20px 25px;
+            max-width: 380px;
+            width: 100%;
+        }
+
+        h1 {
+            text-align: center;
+            color: #000;
+            font-size: 20px;
+            margin-bottom: 3px;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #000;
+            font-size: 11px;
+            margin-bottom: 18px;
+        }
+
+        .row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 15px;
+            align-items: start;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group-inline {
+            margin-bottom: 0;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 4px;
+            color: #000;
+            font-size: 13px;
+        }
+
+        select, input[type="text"], input[type="number"], input[type="date"] {
+            width: 100%;
+            padding: 6px 8px;
+            border: 2px solid #999;
+            border-radius: 3px;
+            font-size: 13px;
+            background: white;
+        }
+
+        select:focus, input:focus {
+            outline: none;
+            border-color: #000;
+        }
+
+        .descuentos-section {
+            margin-bottom: 15px;
+        }
+
+        .descuentos-label {
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #000;
+            font-size: 13px;
+            text-align: right;
+            padding-right: 10px;
+        }
+
+        .descuentos-inputs {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .descuento-row {
+            display: grid;
+            grid-template-columns: 70px 1fr;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .descuento-row label {
+            margin: 0;
+            text-align: left;
+            font-size: 12px;
+        }
+
+        .descuento-row input {
+            padding: 5px 6px;
+            font-size: 12px;
+        }
+
+        .tiempo-trabajado {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+
+        .tiempo-trabajado .tiempo-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .tiempo-trabajado label {
+            font-size: 11px;
+            text-align: center;
+            margin-bottom: 3px;
+        }
+
+        .tiempo-trabajado input {
+            text-align: center;
+            padding: 5px 4px;
+            font-size: 12px;
+        }
+
+        .calculos-grid {
+            display: grid;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .calculos-grid input {
+            padding: 6px 8px;
+            font-size: 13px;
+        }
+
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        button {
+            padding: 10px 8px;
+            border: none;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: #FF9966;
+            color: white;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 12px rgba(0,0,0,0.3);
+            background: #ff8855;
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .footer {
+            text-align: center;
+            color: #000;
+            font-size: 11px;
+            font-style: italic;
+            margin-top: 10px;
+        }
+
+        input[readonly] {
+            background-color: #f5f5f5;
+            cursor: not-allowed;
+        }
+
+        input[type="date"] {
+            padding: 5px 6px;
+        }
+
+        @media (max-width: 450px) {
+            .container {
+                padding: 15px 20px;
+                max-width: 100%;
+            }
+
+            h1 {
+                font-size: 18px;
+            }
+
+            .subtitle {
+                font-size: 10px;
+            }
+
+            .row {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+            .descuentos-section {
+                grid-column: 1 / -1;
+            }
+
+            .buttons {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>CALCULOS LABORALES</h1>
+        <div class="subtitle">Vacaciones-Aguinaldo-Indemnizacion-Descuentos</div>
+
+        <div class="row">
+            <div class="form-group-inline">
+                <label for="sector">Sector Laboral</label>
+                <select id="sector">
+                    <option value="">▼</option>
+                    <option value="comercio">Comercio</option>
+                    <option value="servicios">Servicios</option>
+                    <option value="construccion">Construcción</option>
+                    <option value="maquila">Maquila</option>
+                    <option value="industria">Industria</option>
+                    <option value="agricultura">Agricultura</option>
+                    <option value="transporte">Transporte</option>
+                    <option value="salud">Salud</option>
+                    <option value="educacion">Educación</option>
+                </select>
+            </div>
+
+            <div class="descuentos-section">
+                <div class="descuentos-label">Descuentos</div>
+                <div class="descuentos-inputs">
+                    <div class="descuento-row">
+                        <label for="isss">ISSS</label>
+                        <input type="text" id="isss" readonly>
+                    </div>
+                    <div class="descuento-row">
+                        <label for="afp">AFP</label>
+                        <input type="text" id="afp" readonly>
+                    </div>
+                    <div class="descuento-row">
+                        <label for="renta">RENTA</label>
+                        <input type="text" id="renta" readonly>
+                    </div>
+                    <div class="descuento-row">
+                        <label for="total">Total</label>
+                        <input type="text" id="total" readonly>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="salario">Salario</label>
+            <input type="number" id="salario" placeholder="" step="0.01">
+        </div>
+
+        <div class="form-group">
+            <label for="fechaInicio">Fecha de Inicio</label>
+            <input type="date" id="fechaInicio">
+        </div>
+
+        <div class="form-group">
+            <label for="fechaActual">Fecha Actual</label>
+            <input type="date" id="fechaActual">
+        </div>
+
+        <div class="form-group">
+            <label>Tiempo Trabajado</label>
+            <div class="tiempo-trabajado">
+                <div class="tiempo-item">
+                    <label>Años</label>
+                    <input type="text" id="anos" readonly>
+                </div>
+                <div class="tiempo-item">
+                    <label>Meses</label>
+                    <input type="text" id="meses" readonly>
+                </div>
+                <div class="tiempo-item">
+                    <label>Días</label>
+                    <input type="text" id="dias" readonly>
+                </div>
+            </div>
+        </div>
+
+        <div class="calculos-grid">
+            <div class="form-group-inline">
+                <label for="vacaciones">Vacaciones</label>
+                <input type="text" id="vacaciones" readonly>
+            </div>
+            <div class="form-group-inline">
+                <label for="aguinaldo">Aguinaldo</label>
+                <input type="text" id="aguinaldo" readonly>
+            </div>
+            <div class="form-group-inline">
+                <label for="indemnizacion">Indemnización</label>
+                <input type="text" id="indemnizacion" readonly>
+            </div>
+        </div>
+
+        <div class="buttons">
+            <button class="btn-calcular" onclick="calcular()">Calcular</button>
+            <button class="btn-limpiar" onclick="limpiar()">Limpiar</button>
+            <button class="btn-salir" onclick="salir()">Salir</button>
+        </div>
+
+        <div class="footer">Sorto's Servicios Profesionales</div>
+    </div>
+
+    <script>
+        // Establecer fecha actual por defecto
+        document.getElementById('fechaActual').valueAsDate = new Date();
+
+        function calcularDescuentos() {
+            const salario = parseFloat(document.getElementById('salario').value) || 0;
+            
+            if (salario <= 0) {
+                document.getElementById('isss').value = '';
+                document.getElementById('afp').value = '';
+                document.getElementById('renta').value = '';
+                document.getElementById('total').value = '';
+                return;
+            }
+
+            // ISSS: 3% del salario (máximo $1000)
+            const baseISS = Math.min(salario, 1000);
+            const isss = baseISS * 0.03;
+
+            // AFP: 7.25% del salario
+            const afp = salario * 0.0725;
+
+            // ISR (Impuesto sobre la Renta) según tabla progresiva
+            let renta = 0;
+            const salarioAnual = salario * 12;
+            
+            if (salarioAnual > 4064.00 && salarioAnual <= 9142.86) {
+                renta = ((salarioAnual - 4064.00) * 0.10 + 60.00) / 12;
+            } else if (salarioAnual > 9142.86 && salarioAnual <= 22857.14) {
+                renta = ((salarioAnual - 9142.86) * 0.20 + 567.86) / 12;
+            } else if (salarioAnual > 22857.14) {
+                renta = ((salarioAnual - 22857.14) * 0.30 + 3310.71) / 12;
+            }
+
+            const totalDescuentos = isss + afp + renta;
+
+            document.getElementById('isss').value = '$' + isss.toFixed(2);
+            document.getElementById('afp').value = '$' + afp.toFixed(2);
+            document.getElementById('renta').value = '$' + renta.toFixed(2);
+            document.getElementById('total').value = '$' + totalDescuentos.toFixed(2);
+        }
+
+        function calcularTiempoTrabajado() {
+            const fechaInicio = new Date(document.getElementById('fechaInicio').value);
+            const fechaActual = new Date(document.getElementById('fechaActual').value);
+
+            if (!fechaInicio || !fechaActual || fechaInicio > fechaActual) {
+                document.getElementById('anos').value = '';
+                document.getElementById('meses').value = '';
+                document.getElementById('dias').value = '';
+                return null;
+            }
+
+            let anos = fechaActual.getFullYear() - fechaInicio.getFullYear();
+            let meses = fechaActual.getMonth() - fechaInicio.getMonth();
+            let dias = fechaActual.getDate() - fechaInicio.getDate();
+
+            if (dias < 0) {
+                meses--;
+                const ultimoDiaMesAnterior = new Date(fechaActual.getFullYear(), fechaActual.getMonth(), 0).getDate();
+                dias += ultimoDiaMesAnterior;
+            }
+
+            if (meses < 0) {
+                anos--;
+                meses += 12;
+            }
+
+            document.getElementById('anos').value = anos;
+            document.getElementById('meses').value = meses;
+            document.getElementById('dias').value = dias;
+
+            return { anos, meses, dias };
+        }
+
+        function calcular() {
+            const salario = parseFloat(document.getElementById('salario').value) || 0;
+            const fechaInicio = document.getElementById('fechaInicio').value;
+            const fechaActual = document.getElementById('fechaActual').value;
+
+            if (salario <= 0) {
+                alert('Por favor, ingrese un salario válido');
+                return;
+            }
+
+            if (!fechaInicio || !fechaActual) {
+                alert('Por favor, ingrese ambas fechas');
+                return;
+            }
+
+            // Calcular descuentos
+            calcularDescuentos();
+
+            // Calcular tiempo trabajado
+            const tiempo = calcularTiempoTrabajado();
+            if (!tiempo) {
+                alert('Las fechas no son válidas');
+                return;
+            }
+
+            // Convertir tiempo a años decimales
+            const anosDecimales = tiempo.anos + (tiempo.meses / 12) + (tiempo.dias / 365);
+
+            // VACACIONES: Según Art. 177 Código de Trabajo
+            let diasVacaciones = 15;
+            if (anosDecimales > 3 && anosDecimales <= 5) {
+                diasVacaciones = 17;
+            } else if (anosDecimales > 5 && anosDecimales <= 10) {
+                diasVacaciones = 20;
+            } else if (anosDecimales > 10) {
+                diasVacaciones = 20;
+            }
+
+            const salarioDiario = salario / 30;
+            const vacaciones = salarioDiario * diasVacaciones;
+
+            // AGUINALDO: Según Art. 198 Código de Trabajo
+            const diasTrabajadosAnio = (tiempo.meses * 30) + tiempo.dias;
+            let aguinaldo = 0;
+            
+            if (anosDecimales >= 1) {
+                aguinaldo = salario * 0.5;
+            } else if (anosDecimales >= 0.167) {
+                aguinaldo = (salario / 30) * (diasTrabajadosAnio / 365) * 15;
+            }
+
+            // INDEMNIZACIÓN: Según Art. 58 Código de Trabajo
+            const anosIndemnizacion = Math.min(tiempo.anos, 2);
+            const indemnizacion = salario * anosIndemnizacion;
+
+            document.getElementById('vacaciones').value = '$' + vacaciones.toFixed(2);
+            document.getElementById('aguinaldo').value = '$' + aguinaldo.toFixed(2);
+            document.getElementById('indemnizacion').value = '$' + indemnizacion.toFixed(2);
+        }
+
+        function limpiar() {
+            document.getElementById('sector').value = '';
+            document.getElementById('salario').value = '';
+            document.getElementById('isss').value = '';
+            document.getElementById('afp').value = '';
+            document.getElementById('renta').value = '';
+            document.getElementById('total').value = '';
+            document.getElementById('fechaInicio').value = '';
+            document.getElementById('fechaActual').valueAsDate = new Date();
+            document.getElementById('anos').value = '';
+            document.getElementById('meses').value = '';
+            document.getElementById('dias').value = '';
+            document.getElementById('vacaciones').value = '';
+            document.getElementById('aguinaldo').value = '';
+            document.getElementById('indemnizacion').value = '';
+        }
+
+        function salir() {
+            if (confirm('¿Está seguro que desea salir?')) {
+                window.close();
+                window.location.href = 'about:blank';
+            }
+        }
+
+        document.getElementById('salario').addEventListener('input', calcularDescuentos);
+        document.getElementById('fechaInicio').addEventListener('change', calcularTiempoTrabajado);
+        document.getElementById('fechaActual').addEventListener('change', calcularTiempoTrabajado);
+    </script>
+</body>
+</html>
